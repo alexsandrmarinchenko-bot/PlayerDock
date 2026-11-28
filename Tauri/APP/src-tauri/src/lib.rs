@@ -1,5 +1,63 @@
 mod mpris;
 
+#[cfg(target_os = "linux")]
+fn integrate_appimage() {
+    use std::{env, fs, path::PathBuf};
+
+    let Some(source) = env::var_os("APPIMAGE").map(PathBuf::from) else {
+        return;
+    };
+    let Some(home) = env::var_os("HOME").map(PathBuf::from) else {
+        eprintln!("PlayerDock: HOME не задан, ярлык не создан");
+        return;
+    };
+
+    let app_dir = home.join(".local/opt/playerdock");
+    let applications_dir = home.join(".local/share/applications");
+    let icons_dir = home.join(".local/share/icons/hicolor/256x256/apps");
+    let installed_app = app_dir.join("PlayerDock.AppImage");
+    let desktop_file = applications_dir.join("playerdock.desktop");
+    let icon_file = icons_dir.join("playerdock.png");
+
+    let result = (|| -> std::io::Result<()> {
+        fs::create_dir_all(&app_dir)?;
+        fs::create_dir_all(&applications_dir)?;
+        fs::create_dir_all(&icons_dir)?;
+
+        let source_meta = fs::metadata(&source)?;
+        let copy_needed = match fs::metadata(&installed_app) {
+            Ok(installed_meta) => {
+                installed_meta.len() != source_meta.len()
+                    || source_meta.modified().ok() > installed_meta.modified().ok()
+            }
+            Err(_) => true,
+        };
+        if copy_needed {
+            fs::copy(&source, &installed_app)?;
+        }
+
+        fs::write(&icon_file, include_bytes!("../icons/icon.png"))?;
+
+        let escaped_exec = installed_app
+            .to_string_lossy()
+            .replace('\\', "\\\\")
+            .replace('"', "\\\"");
+        let desktop = format!(
+            "[Desktop Entry]\nType=Application\nName=PlayerDock\nComment=Управление музыкальным плеером через MPRIS\nExec=\"{}\" %U\nIcon={}\nTerminal=false\nCategories=AudioVideo;Audio;Player;\nStartupNotify=true\nStartupWMClass=playerdock\n",
+            escaped_exec,
+            icon_file.display()
+        );
+        fs::write(&desktop_file, desktop)?;
+        Ok(())
+    })();
+
+    if let Err(error) = result {
+        eprintln!("PlayerDock: не удалось создать ярлык: {error}");
+    } else {
+        eprintln!("PlayerDock: ярлык добавлен в меню приложений");
+    }
+}
+
 #[tauri::command]
 async fn list_mpris_players() -> Result<Vec<mpris::PlayerDescriptor>, String> {
     tauri::async_runtime::spawn_blocking(mpris::list_players)
@@ -46,6 +104,9 @@ async fn load_artwork(art_url: String) -> Result<Option<String>, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    integrate_appimage();
+
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
