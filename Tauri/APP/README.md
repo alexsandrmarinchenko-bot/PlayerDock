@@ -13,18 +13,22 @@ NO_STRIP=true cargo tauri build --bundles appimage
 Готовый файл при успешной сборке:
 `target/release/bundle/appimage/PlayerDock_0.1.0_amd64.AppImage`.
 
-Если Tauri создал только `PlayerDock.AppDir`, но не создал AppImage, используйте workflow **Build Linux AppImage** на GitHub: он собирает AppImage и проверяет, что итоговый файл действительно существует. Готовый файл доступен в Actions → последний успешный запуск → Artifacts.
+Если локальная сборка создала только `PlayerDock.AppDir`, скачайте готовый AppImage из GitHub Actions: **Actions → Build Linux AppImage → последний успешный запуск → Artifacts**. Workflow отдельно проверяет наличие итогового файла.
 
-## Установка и ярлык в меню
+## Установка и ярлык
 
-После скачивания AppImage из GitHub Actions запустите из каталога репозитория:
+При первом запуске AppImage PlayerDock автоматически:
+- копирует себя в `~/.local/opt/playerdock`;
+- устанавливает иконку в `~/.local/share/icons`;
+- создаёт ярлык `~/.local/share/applications/playerdock.desktop`.
+
+После первого запуска приложение появится в меню приложений. Root-права не требуются.
+
+Также можно установить вручную, передав AppImage скрипту:
 
 ```bash
-chmod +x PlayerDock_0.1.0_amd64.AppImage
 ./Tauri/APP/install.sh ./PlayerDock_0.1.0_amd64.AppImage
 ```
-
-Установщик копирует приложение в `~/.local/opt/playerdock`, иконку — в `~/.local/share/icons`, а ярлык создаёт в `~/.local/share/applications`. После этого PlayerDock появится в меню приложений. Установка не требует root.
 
 ## Удаление
 
