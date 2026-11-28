@@ -1,0 +1,475 @@
+.frame,
+.frame * {
+  box-sizing: border-box;
+}
+.frame {
+  background: #202020;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+.bibleoteka {
+  padding: 1px 0px 1px 0px;
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+.rectangle-3 {
+  background: #898989;
+  border-radius: 7px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  right: 0%;
+  left: 0%;
+  bottom: -2.78%;
+  top: 2.78%;
+}
+.rectangle-4 {
+  background: var(--vereh, #2b2b2b);
+  border-radius: 5px;
+  width: 34.88px;
+  height: 34.88px;
+  position: absolute;
+  left: 0px;
+  top: 0.56px;
+}
+.rectangle-5 {
+  background: #d9d9d9;
+  width: 69.44%;
+  height: 8.33%;
+  position: absolute;
+  right: 13.89%;
+  left: 16.67%;
+  bottom: 66.67%;
+  top: 25%;
+}
+.rectangle-6 {
+  background: #d9d9d9;
+  width: 69.44%;
+  height: 8.33%;
+  position: absolute;
+  right: 13.89%;
+  left: 16.67%;
+  bottom: 44.44%;
+  top: 47.22%;
+}
+.rectangle-7 {
+  background: #d9d9d9;
+  width: 69.44%;
+  height: 8.33%;
+  position: absolute;
+  right: 13.89%;
+  left: 16.67%;
+  bottom: 22.22%;
+  top: 69.44%;
+}
+.frame-5 {
+  height: 130px;
+  position: absolute;
+  right: 6px;
+  left: 0px;
+  top: 572px;
+}
+.oblozhka {
+  background: #d9d9d9;
+  border-radius: 10px;
+  width: 96px;
+  height: 96px;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+.frame-4 {
+  width: 1106px;
+  height: 73px;
+  position: absolute;
+  left: 116px;
+  top: 11px;
+}
+.shkala-vremeni {
+  height: 23px;
+  position: absolute;
+  right: 0px;
+  left: 0px;
+  top: 0.25px;
+}
+.div {
+  background: #d9d9d9;
+  width: 100%;
+  height: 21.74%;
+  position: absolute;
+  right: 0%;
+  left: 0%;
+  bottom: 39.13%;
+  top: 39.13%;
+}
+.div2 {
+  background: #d9d9d9;
+  border-radius: 4px;
+  width: 2.08%;
+  height: 100%;
+  position: absolute;
+  right: 97.65%;
+  left: 0.27%;
+  bottom: 0%;
+  top: 0%;
+}
+.frame-3 {
+  display: flex;
+  flex-direction: row;
+  gap: 408px;
+  justify-content: flex-start;
+  height: 48.5px;
+  position: absolute;
+  right: 0px;
+  left: 0px;
+  top: 28.25px;
+}
+.frame-2 {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  position: relative;
+}
+.div3 {
+  flex-shrink: 0;
+  width: 68px;
+  height: 23px;
+  position: relative;
+  overflow: visible;
+}
+.mut-gromkosti {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  position: relative;
+  overflow: visible;
+}
+.frame-1 {
+  flex-shrink: 0;
+  width: 135px;
+  height: 41px;
+  position: relative;
+}
+.pause {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  left: 50px;
+  top: 2.75px;
+  overflow: visible;
+}
+.next {
+  width: 25px;
+  height: 26px;
+  position: absolute;
+  left: 94px;
+  top: 12.75px;
+  overflow: visible;
+}
+.back {
+  width: 26px;
+  height: 26px;
+  position: absolute;
+  left: 16px;
+  top: 12.75px;
+  overflow: visible;
+}
+.div4 {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  position: relative;
+  overflow: visible;
+}
+
+/* PlayerDock — MPRIS controls */
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #d9d9d9;
+  outline-offset: 3px;
+}
+.bibleoteka {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rectangle-3,
+.rectangle-4,
+.rectangle-5,
+.rectangle-6,
+.rectangle-7 {
+  pointer-events: none;
+}
+.player-name {
+  position: absolute;
+  left: 50px;
+  top: 12px;
+  min-width: 170px;
+  max-width: min(300px, 42vw);
+  height: 36px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e7e7e7;
+  background: #2b2b2b;
+  border-radius: 7px;
+  font: 12px "Inter", sans-serif;
+  text-align: left;
+}
+.player-name-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.player-count {
+  color: #a8a8a8;
+  flex: 0 0 auto;
+}
+.connection-status {
+  position: absolute;
+  top: 56px;
+  left: 50px;
+  max-width: min(600px, calc(100vw - 80px));
+  color: #a8a8a8;
+  font: 11px "Inter", sans-serif;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.track-title {
+  position: absolute;
+  left: 25px;
+  top: 548px;
+  width: min(420px, calc(100vw - 50px));
+  height: 23px;
+  color: #c3c3c3;
+  font: 400 20px "Inter", sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.track-artist {
+  position: absolute;
+  left: 25px;
+  top: 574px;
+  width: min(420px, calc(100vw - 50px));
+  height: 16px;
+  color: #fff;
+  font: 400 15px "Inter", sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frame-5 {
+  height: 96px;
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 26px;
+}
+.oblozhka {
+  overflow: hidden;
+}
+#cover-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#cover-art[hidden] {
+  display: none;
+}
+.frame-4 {
+  width: auto;
+  left: 116px;
+  right: 18px;
+}
+.frame-3 {
+  justify-content: space-between;
+  gap: 12px;
+}
+.frame-1 {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  transform: translateX(-50%);
+}
+.control-button,
+.icon-button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.back-button {
+  left: 16px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+}
+.play-button {
+  left: 50px;
+  top: 2px;
+  width: 36px;
+  height: 36px;
+}
+.next-button {
+  left: 94px;
+  top: 12px;
+  width: 25px;
+  height: 26px;
+}
+.back-button .back,
+.play-button .pause,
+.next-button .next {
+  position: static;
+  display: block;
+}
+.volume-control {
+  position: relative;
+  width: 68px;
+  height: 23px;
+}
+.volume-track {
+  position: absolute;
+  inset: 0;
+  height: 23px;
+}
+.volume-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 5px;
+  background: #555;
+}
+.volume-level {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  height: 5px;
+  width: 50%;
+  background: #d9d9d9;
+}
+.volume-knob {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16px;
+  height: 23px;
+  border-radius: 5px;
+  background: #d9d9d9;
+  transform: translateX(-50%);
+}
+.range-overlay {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.range-overlay::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.range-overlay::-moz-range-track {
+  height: 100%;
+  background: transparent;
+}
+.range-overlay::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 23px;
+  border-radius: 5px;
+  background: #d9d9d9;
+  border: 0;
+}
+.range-overlay::-moz-range-thumb {
+  width: 16px;
+  height: 23px;
+  border: 0;
+  border-radius: 5px;
+  background: #d9d9d9;
+}
+.volume-input {
+  inset: 0;
+  width: 68px;
+  height: 23px;
+  opacity: 0;
+}
+.mute-button {
+  position: relative;
+  width: 38px;
+  height: 38px;
+}
+.mute-button .mut-gromkosti {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+.settings-button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.settings-button .div4 {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+.shkala-vremeni {
+  overflow: visible;
+}
+.seek-progress {
+  position: absolute;
+  left: 0;
+  top: 39.13%;
+  width: 0%;
+  height: 21.74%;
+  background: #898989;
+  pointer-events: none;
+}
+.seek-input {
+  inset: 0;
+  width: 100%;
+  height: 23px;
+  opacity: 0;
+}
+.seek-input::-webkit-slider-thumb {
+  width: 18px;
+  height: 23px;
+}
+.seek-input::-moz-range-thumb {
+  width: 18px;
+  height: 23px;
+}
+.div2 {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .frame-2 { gap: 4px; }
+  .frame-4 { left: 108px; right: 10px; }
+  .track-title, .track-artist { max-width: calc(100vw - 50px); }
+}
