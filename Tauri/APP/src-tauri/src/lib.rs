@@ -4,6 +4,16 @@ mod mpris;
 fn integrate_appimage() {
     use std::{env, fs, path::PathBuf};
 
+    // Set WebKit/GTK defaults before Tauri initializes the webview.
+    unsafe {
+        if env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+            env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+        }
+        if env::var_os("GDK_BACKEND").is_none() {
+            env::set_var("GDK_BACKEND", "x11");
+        }
+    }
+
     let Some(source) = env::var_os("APPIMAGE").map(PathBuf::from) else {
         return;
     };
@@ -52,9 +62,9 @@ fn integrate_appimage() {
     })();
 
     if let Err(error) = result {
-        eprintln!("PlayerDock: не удалось создать ярлык: {error}");
+        eprintln!("PlayerDock: не удалось установить приложение/создать ярлык: {error}");
     } else {
-        eprintln!("PlayerDock: ярлык добавлен в меню приложений");
+        eprintln!("PlayerDock: установлен; ярлык создан в меню приложений");
     }
 }
 
