@@ -1,0 +1,62 @@
+name: Build Linux AppImage
+
+on:
+  push:
+    paths:
+      - "Tauri/APP/**"
+      - ".github/workflows/playerdock-linux.yml"
+  pull_request:
+    paths:
+      - "Tauri/APP/**"
+      - ".github/workflows/playerdock-linux.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential curl wget file libssl-dev libayatana-appindicator3-dev \
+            librsvg2-dev patchelf libwebkit2gtk-4.1-dev libfuse2
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version "^2" --locked
+
+      - name: Build AppImage
+        working-directory: Tauri/APP/src-tauri
+        env:
+          NO_STRIP: "true"
+        run: |
+          cargo tauri build --bundles appimage
+          APPIMAGE="target/release/bundle/appimage/PlayerDock_0.1.0_amd64.AppImage"
+          APPDIR="target/release/bundle/appimage/PlayerDock.AppDir"
+
+          if [ ! -s "$APPIMAGE" ]; then
+            wget -q -O appimagetool.AppImage \
+              https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+            chmod +x appimagetool.AppImage
+            APPIMAGE_EXTRACT_AND_RUN=1 ./appimagetool.AppImage "$APPDIR" "$APPIMAGE"
+          fi
+
+          test -s "$APPIMAGE"
+          chmod +x "$APPIMAGE"
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlayerDock-Linux-x86_64
+          path: Tauri/APP/src-tauri/target/release/bundle/appimage/PlayerDock_0.1.0_amd64.AppImage
+          if-no-files-found: error
+          retention-days: 14
