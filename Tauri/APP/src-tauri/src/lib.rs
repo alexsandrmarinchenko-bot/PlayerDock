@@ -25,7 +25,7 @@ async fn control_player(service_name: String, method: String) -> Result<(), Stri
 async fn set_player_volume(service_name: String, volume: f64) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || mpris::set_player_volume(&service_name, volume))
         .await
-        .map_err(|error| format!("Задача изменения громкости завершилась с ошибкой: {error}".to_owned()))?
+        .map_err(|error| format!("Задача изменения громкости завершилась с ошибкой: {error}"))?
 }
 
 #[tauri::command]
