@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202020">
+  <link rel="stylesheet" href="./vars.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>PlayerDock</title>
+</head>
+<body>
+  <main class="frame">
+    <button class="bibleoteka" id="player-switch" type="button" title="Переключить медиаплеер" aria-label="Переключить медиаплеер">
+      <span class="rectangle-3"></span>
+      <span class="rectangle-4"></span>
+      <span class="rectangle-5"></span>
+      <span class="rectangle-6"></span>
+      <span class="rectangle-7"></span>
+    </button>
+
+    <button id="player-name" class="player-name" type="button" title="Переключить медиаплеер">
+      <span class="player-name-label">Поиск Murglar…</span>
+      <span class="player-count" id="player-count"></span>
+    </button>
+    <div class="connection-status" id="connection-status" role="status" aria-live="polite">Подключение к медиаплеерам…</div>
+
+    <div class="track-title" id="track-title">Запусти Murglar</div>
+    <div class="track-artist" id="track-artist">Ожидание воспроизведения</div>
+
+    <section class="frame-5" aria-label="Панель управления воспроизведением">
+      <div class="oblozhka">
+        <img id="cover-art" alt="Обложка альбома" hidden>
+      </div>
+      <div class="frame-4">
+        <div class="shkala-vremeni" id="seek-container">
+          <div class="div"></div>
+          <div class="seek-progress" id="seek-progress"></div>
+          <div class="div2" id="seek-thumb"></div>
+          <input id="seek" class="range-overlay seek-input" type="range" min="0" max="1" step="0.1" value="0" aria-label="Позиция воспроизведения">
+        </div>
+        <div class="frame-3">
+          <div class="frame-2">
+            <div class="volume-control">
+              <div class="volume-track" aria-hidden="true">
+                <div class="volume-level" id="volume-level"></div>
+                <div class="volume-knob" id="volume-knob"></div>
+              </div>
+              <input id="volume" class="range-overlay volume-input" type="range" min="0" max="100" step="1" value="50" aria-label="Громкость">
+            </div>
+            <button id="mute" class="icon-button mute-button" type="button" title="Отключить звук" aria-label="Отключить звук">
+              <img class="mut-gromkosti" src="mut-gromkosti0.svg" alt="">
+            </button>
+          </div>
+          <div class="frame-1">
+            <button id="previous" class="control-button back-button" type="button" title="Предыдущий трек" aria-label="Предыдущий трек">
+              <img class="back" src="back0.svg" alt="">
+            </button>
+            <button id="play-pause" class="control-button play-button" type="button" title="Воспроизвести" aria-label="Воспроизвести">
+              <img id="play-icon" class="pause" src="pause0.svg" alt="">
+            </button>
+            <button id="next" class="control-button next-button" type="button" title="Следующий трек" aria-label="Следующий трек">
+              <img class="next" src="next0.svg" alt="">
+            </button>
+          </div>
+          <button id="settings" class="icon-button settings-button" type="button" title="Настройки" aria-label="Настройки">
+            <img class="div4" src="div3.svg" alt="">
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
