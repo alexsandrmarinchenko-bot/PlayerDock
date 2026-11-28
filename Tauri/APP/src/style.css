@@ -473,3 +473,28 @@ input:focus-visible {
   .frame-4 { left: 108px; right: 10px; }
   .track-title, .track-artist { max-width: calc(100vw - 50px); }
 }
+
+/* Viewport sizing and bottom anchoring */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #202020;
+}
+
+.bibleoteka {
+  left: 17px;
+  top: 12px;
+}
+
+.track-title {
+  top: auto;
+  bottom: 149px;
+}
+
+.track-artist {
+  top: auto;
+  bottom: 130px;
+}
